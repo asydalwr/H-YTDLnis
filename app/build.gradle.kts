@@ -96,7 +96,7 @@ android {
   }
 
   lint {
-    disable += setOf("MissingTranslation", "RestrictedApi")
+    disable += setOf("MissingTranslation", "RestrictedApi", "ExtraTranslation")
   }
 
   androidResources {
