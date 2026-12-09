@@ -26,8 +26,12 @@ jobs:
 
       - name: Generate release upload keystore
         run: |
-          echo "STORE_PASSWORD=$(head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 24)" >> $GITHUB_ENV
-          echo "KEY_PASSWORD=$(head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 24)" >> $GITHUB_ENV
+          SP=$(head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 24)
+          KP=$(head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 24)
+          echo "::add-mask::$SP"
+          echo "::add-mask::$KP"
+          echo "STORE_PASSWORD=$SP" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$KP" >> $GITHUB_ENV
           echo "KEYSTORE_PATH=${{ github.workspace }}/my-upload-key.jks" >> $GITHUB_ENV
 
       - name: Create release keystore file
