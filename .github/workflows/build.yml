@@ -36,13 +36,13 @@ jobs:
           echo "KEY_PASSWORD=$KEY_PASSWORD" >> $GITHUB_ENV
 
       - name: Run Unit & Multi-API Robolectric Tests
-        run: ./gradlew :app:testDebugUnitTest
+        run: ./gradlew :app:testDebugUnitTest --no-configuration-cache
 
       - name: Build Release APK
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assembleRelease --no-configuration-cache
 
       - name: Build Release AAB
-        run: ./gradlew :app:bundleRelease
+        run: ./gradlew :app:bundleRelease --no-configuration-cache
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
