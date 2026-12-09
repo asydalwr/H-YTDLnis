@@ -32,10 +32,6 @@ jobs:
 
       - name: Create release keystore file
         run: keytool -genkeypair -v -keystore "$KEYSTORE_PATH" -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -dname "CN=H-YTDLnis Upload,O=H-YTDLnis,C=YE"
-        env:
-          STORE_PASSWORD: ${{ env.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ env.KEY_PASSWORD }}
-          KEYSTORE_PATH: ${{ env.KEYSTORE_PATH }}
 
       - name: Run Unit & Multi-API Robolectric Tests
         run: ./gradlew :app:testDebugUnitTest
