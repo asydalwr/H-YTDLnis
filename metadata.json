@@ -1,0 +1,6 @@
+{
+  "name": "H-YTDLnis",
+  "description": "Independent GPL-3.0 media downloader based on YTDLnis with full Android 8 to Android 17 compatibility, powered by yt-dlp, FFmpeg, Python, and Aria2c.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
